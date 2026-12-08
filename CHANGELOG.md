@@ -2,6 +2,8 @@
 
 ## 0.1.0 (2026-12-08)
 
+- Accept UTF-8 BOM prefixes in the persistent runner JSONL request stream, including Windows PowerShell pipelines.
+
 - Initialize the monorepo structure for the Component-Node System Studio.
 - Add runtime-first working memory in `agent.md`.
 - Add initial Go runner, Python worker, schemas, scripts, and first scalar example.

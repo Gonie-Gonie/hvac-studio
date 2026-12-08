@@ -720,7 +720,7 @@ func TestServeCommandReusesLoadedSessionState(t *testing.T) {
 		"",
 	}, "\n")
 	var output bytes.Buffer
-	err := serveProject([]string{"--project", filepath.Join(projectRoot, "project.bcsproj")}, strings.NewReader(requests), &output)
+	err := serveProject([]string{"--project", filepath.Join(projectRoot, "project.bcsproj")}, strings.NewReader("\uFEFF" + requests), &output)
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -14,6 +14,7 @@ import (
 	"github.com/goniegonie/hvac-studio/go/internal/apperror"
 	"github.com/goniegonie/hvac-studio/go/internal/calibration"
 	"github.com/goniegonie/hvac-studio/go/internal/compiler"
+	"github.com/goniegonie/hvac-studio/go/internal/jsonfile"
 	"github.com/goniegonie/hvac-studio/go/internal/migration"
 	"github.com/goniegonie/hvac-studio/go/internal/modelvalidation"
 	"github.com/goniegonie/hvac-studio/go/internal/optimization"
@@ -261,7 +262,7 @@ func serveProject(args []string, input io.Reader, output io.Writer) error {
 	scanner.Buffer(make([]byte, 0, 64*1024), 10*1024*1024)
 	encoder := json.NewEncoder(output)
 	for scanner.Scan() {
-		line := strings.TrimSpace(scanner.Text())
+		line := strings.TrimSpace(string(jsonfile.StripUTF8BOM(scanner.Bytes())))
 		if line == "" {
 			continue
 		}
