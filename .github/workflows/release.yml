@@ -243,7 +243,11 @@ jobs:
             "--title", $Tag,
             "--generate-notes"
           )
-          if ($Tag -match '-(alpha|beta|rc|dev)([.-]|$)' -or "${{ github.ref_type }}" -ne "tag") {
+          # The numbered research milestone is unsigned and is not the signed stable channel.
+          if ($Tag -eq "v0.1.0") {
+            $GhArgs = @($GhArgs | Where-Object { $_ -ne "--generate-notes" })
+            $GhArgs += @("--notes-file", "RELEASE-v0.1.0.md", "--prerelease")
+          } elseif ($Tag -match '-(alpha|beta|rc|dev)([.-]|$)' -or "${{ github.ref_type }}" -ne "tag") {
             $GhArgs += "--prerelease"
           }
           gh @GhArgs
